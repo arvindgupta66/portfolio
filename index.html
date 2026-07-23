@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arvind Gupta | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1c2b45;
+    --navy-dark: #10192b;
+    --gold: #b8894a;
+    --grey: #6b7484;
+    --border: #e4e7ec;
+    --bg: #ffffff;
+    --text: #2a3142;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Noto Sans JP', 'Poppins', 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f8;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* Language switcher */
+  .lang-bar {
+    max-width: 980px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  @media (max-width: 720px) { .lang-bar { justify-content: center; } }
+  .lang-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .lang-btn:hover:not(.active) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 18px auto 40px;
+    background: var(--bg);
+    box-shadow: 0 4px 30px rgba(16,25,43,0.08);
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .page { margin: 0; }
+  }
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 600px;
+  }
+  @media (max-width: 720px) {
+    .lang-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 50px 34px;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #d6ad78);
+    color: var(--navy-dark);
+    font-size: 2.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+  }
+  .sidebar h1 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .sidebar .role {
+    color: #c7ccd6;
+    font-size: 0.98rem;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .sidebar h4 {
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    margin-top: 28px;
+  }
+  .sidebar .skill-list, .sidebar .contact-list {
+    list-style: none;
+  }
+  .sidebar .skill-list li {
+    font-size: 0.94rem;
+    color: #dfe2e9;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sidebar .skill-list li:last-child { border-bottom: none; }
+  .sidebar .contact-list li {
+    font-size: 0.9rem;
+    color: #dfe2e9;
+    padding: 7px 0;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .sidebar .contact-list a {
+    color: #dfe2e9;
+    text-decoration: none;
+  }
+  .sidebar .contact-list a:hover { color: var(--gold); }
+  .sidebar .contact-list .label {
+    display: block;
+    font-size: 0.72rem;
+    color: #8b93a4;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  /* Main content */
+  .content {
+    padding: 50px 46px;
+  }
+  .content section { margin-bottom: 42px; }
+  .content section:last-child { margin-bottom: 0; }
+  .content h2 {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .content h2::after {
+    content: "";
+    position: absolute;
+    bottom: -2px; right: 0;
+    width: 54px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .about p {
+    font-size: 1.02rem;
+    color: #454d5e;
+    margin-bottom: 10px;
+  }
+  .job {
+    padding: 4px 0 4px 22px;
+    border-right: 3px solid var(--border);
+    margin-bottom: 26px;
+    position: relative;
+  }
+  .job::before {
+    content: "";
+    position: absolute;
+    right: -6px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .job:last-child { margin-bottom: 0; }
+  .job h3 {
+    font-size: 1.08rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .job .meta {
+    font-size: 0.88rem;
+    color: var(--grey);
+    font-weight: 500;
+    margin: 3px 0 8px;
+  }
+  .job p {
+    font-size: 0.98rem;
+    color: #4a5162;
+  }
+  .job ul.duties {
+    margin: 4px 0 10px 20px;
+    padding: 0;
+    font-size: 0.95rem;
+    color: #4a5162;
+  }
+  .job ul.duties li {
+    margin-bottom: 4px;
+  }
+  .honors-box {
+    background: #faf6ef;
+    border-right: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    color: #4a5162;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  @media (max-width: 500px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  footer {
+    text-align: center;
+    padding: 22px;
+    font-size: 0.85rem;
+    color: #9aa1ad;
+    background: #f7f7f8;
+  }
+
+  /* Language visibility */
+  .lang-block { display: none; }
+  .lang-block.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+  <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+  <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+</div>
+
+<div class="page">
+
+  <!-- ===================== HINDI ===================== -->
+  <div class="lang-block" data-lang="hi">
+    <div class="lang-grid">
+      <aside class="sidebar">
+        <div class="avatar">AG</div>
+        <h1>अरविंद गुप्ता</h1>
+        <p class="role">सीनियर फोरमैन (मैकेनिकल/ऑटोमोबाइल)<br>35+ वर्षों का अनुभव — हैवी इक्विपमेंट, माइनिंग व ऑटोमोबाइल</p>
+
+        <h4>संपर्क</h4>
+        <ul class="contact-list">
+          <li><span class="label">फोन</span><a href="tel:+918757379751">8757379751</a></li>
+          <li><span class="label">ईमेल</span><a href="mailto:arvindgupta.adhunik@gmail.com">arvindgupta.adhunik@gmail.com</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/arvind-gupta-91ba64178" target="_blank" rel="noopener">linkedin.com/in/arvind-gupta</a></li>
+          <li><span class="label">स्थान</span>बेंगलुरु, कर्नाटक, भारत</li>
+        </ul>
+
+        <h4>विशेषज्ञता</h4>
+        <ul class="skill-list">
+          <li>हैवी इक्विपमेंट मेंटेनेंस</li>
+          <li>प्रोडक्शन ऑपरेशन</li>
+          <li>डीज़ल इंजन</li>
+        </ul>
+
+        <h4>भाषाएं</h4>
+        <ul class="skill-list">
+          <li>हिंदी (मातृभाषा)</li>
+          <li>अंग्रेज़ी (सामान्य)</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="about">
+          <h2>परिचय</h2>
+          <p>ऑटोमोबाइल ऑपरेशन्स, मेंटेनेंस और माइनिंग में 35+ वर्षों का अनुभव। मैकेनिकल व हैवी अर्थ मूविंग मशीनरी के मेंटेनेंस में विशेषज्ञता, बिहार, झारखंड और पश्चिम बंगाल के प्रमुख स्टील व माइनिंग प्रतिष्ठानों में कार्यरत रहे।</p>
+          <p>जनवरी 2019 से स्वैच्छिक रिटायरमेंट पर हैं — परिवार, बच्चों और नाती-पोतों के साथ समय बिताते हैं, और शेयर बाज़ार में निवेश करते हैं। सही अवसर मिलने पर आगे भी काम करने के लिए तत्पर हैं।</p>
+        </section>
+
+        <section class="experience">
+          <h2>कार्य अनुभव</h2>
+          <div class="job">
+            <h3>Adhunik Group Of Industries – India</h3>
+            <div class="meta">सीनियर फोरमैन (मैकेनिकल/ऑटोमोबाइल) &nbsp;·&nbsp; जनवरी 1998 – दिसंबर 2018 (21 वर्ष)</div>
+            <ul class="duties">
+              <li>हैवी अर्थ मूविंग व ऑटोमोबाइल मशीनरी के मेंटेनेंस टीम का नेतृत्व</li>
+              <li>प्रोडक्शन लक्ष्यों को पूरा करने हेतु मशीनों की अधिकतम उपलब्धता सुनिश्चित करना</li>
+              <li>प्रिवेंटिव व ब्रेकडाउन मेंटेनेंस की योजना और निष्पादन</li>
+              <li>स्पेयर पार्ट्स प्रबंधन और वेंडर समन्वय</li>
+              <li>जूनियर मैकेनिक्स व टेक्नीशियन्स की देखरेख व प्रशिक्षण</li>
+            </ul>
+            <p>जमशेदपुर क्षेत्र, भारत</p>
+          </div>
+          <div class="job">
+            <h3>Maheshwari Steel</h3>
+            <div class="meta">फोरमैन — मैकेनिकल, हैवी अर्थ मूविंग ऑटोमोबाइल &nbsp;·&nbsp; जनवरी 1990 – दिसंबर 1997 (8 वर्ष)</div>
+            <ul class="duties">
+              <li>हैवी अर्थ मूविंग इक्विपमेंट (डम्पर, एक्सकेवेटर, डोज़र) का मैकेनिकल मेंटेनेंस</li>
+              <li>डीज़ल इंजन की मरम्मत व ट्रबलशूटिंग</li>
+              <li>मशीन डाउनटाइम कम करने हेतु मेंटेनेंस शेड्यूल तैयार करना</li>
+              <li>सुरक्षा मानकों का पालन सुनिश्चित करना</li>
+            </ul>
+            <p>दुर्गापुर क्षेत्र, भारत</p>
+          </div>
+          <div class="job">
+            <h3>Bhandari Builders Pvt Ltd</h3>
+            <div class="meta">फोरमैन — मैकेनिकल, ऑटोमोबाइल &nbsp;·&nbsp; जनवरी 1987 – दिसंबर 1989 (3 वर्ष)</div>
+            <ul class="duties">
+              <li>कंस्ट्रक्शन व ऑटोमोबाइल मशीनरी की मेंटेनेंस गतिविधियों का पर्यवेक्षण</li>
+              <li>रोज़मर्रा के मैकेनिकल फॉल्ट्स की पहचान व मरम्मत</li>
+              <li>मेंटेनेंस रिकॉर्ड्स व लॉगबुक बनाए रखना</li>
+            </ul>
+            <p>दुर्गापुर क्षेत्र, भारत</p>
+          </div>
+          <div class="job">
+            <h3>Khalsa Brothers</h3>
+            <div class="meta">मैकेनिकल मेंटेनेंस इंचार्ज &nbsp;·&nbsp; जनवरी 1984 – दिसंबर 1986 (3 वर्ष)</div>
+            <ul class="duties">
+              <li>मैकेनिकल मेंटेनेंस विभाग का प्रभार संभालना</li>
+              <li>मशीनरी की नियमित जांच व रखरखाव</li>
+              <li>मेंटेनेंस टीम के दैनिक कार्यों का समन्वय</li>
+            </ul>
+            <p>धनबाद क्षेत्र, भारत</p>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="education">
+            <h2>शिक्षा</h2>
+            <div class="job" style="border-right:none; padding-right:0;">
+              <h3>Ramavtar Sahay High School</h3>
+              <div class="meta">1972 – 1985</div>
+            </div>
+          </section>
+          <section class="honors">
+            <h2>सम्मान</h2>
+            <div class="honors-box">Swachh Mining Operations Contribution</div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <div class="lang-block" data-lang="en">
+    <div class="lang-grid">
+      <aside class="sidebar">
+        <div class="avatar">AG</div>
+        <h1>Arvind Gupta</h1>
+        <p class="role">Senior Foreman (Mechanical/Automobile)<br>35+ Years of Experience — Heavy Equipment, Mining &amp; Automobile</p>
+
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li><span class="label">Phone</span><a href="tel:+918757379751">8757379751</a></li>
+          <li><span class="label">Email</span><a href="mailto:arvindgupta.adhunik@gmail.com">arvindgupta.adhunik@gmail.com</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/arvind-gupta-91ba64178" target="_blank" rel="noopener">linkedin.com/in/arvind-gupta</a></li>
+          <li><span class="label">Location</span>Bengaluru, Karnataka, India</li>
+        </ul>
+
+        <h4>Top Skills</h4>
+        <ul class="skill-list">
+          <li>Heavy Equipment Maintenance</li>
+          <li>Production Operation</li>
+          <li>Diesel Engine</li>
+        </ul>
+
+        <h4>Languages</h4>
+        <ul class="skill-list">
+          <li>Hindi (Native)</li>
+          <li>English (Working)</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="about">
+          <h2>Summary</h2>
+          <p>35+ years of experience in Automobile Operations, Maintenance and Mining. Expertise in mechanical and heavy earth moving machinery maintenance, having worked at major steel and mining establishments across Bihar, Jharkhand and West Bengal.</p>
+          <p>On voluntary retirement since January 2019 — spends time with family, children and grandchildren, and invests in the stock market. Open to the right opportunity.</p>
+        </section>
+
+        <section class="experience">
+          <h2>Experience</h2>
+          <div class="job">
+            <h3>Adhunik Group Of Industries – India</h3>
+            <div class="meta">Senior Foreman (Mechanical/Automobile) &nbsp;·&nbsp; January 1998 – December 2018 (21 years)</div>
+            <ul class="duties">
+              <li>Led the maintenance team for heavy earth-moving and automobile machinery</li>
+              <li>Ensured maximum equipment uptime to meet production targets</li>
+              <li>Planned and executed preventive and breakdown maintenance schedules</li>
+              <li>Managed spare parts inventory and vendor coordination</li>
+              <li>Supervised and trained junior mechanics and technicians</li>
+            </ul>
+            <p>Jamshedpur Area, India</p>
+          </div>
+          <div class="job">
+            <h3>Maheshwari Steel</h3>
+            <div class="meta">Foreman — Mechanical, Heavy Earth Moving Automobile &nbsp;·&nbsp; January 1990 – December 1997 (8 years)</div>
+            <ul class="duties">
+              <li>Carried out mechanical maintenance of heavy earth-moving equipment (dumpers, excavators, dozers)</li>
+              <li>Diesel engine repair and troubleshooting</li>
+              <li>Prepared maintenance schedules to minimize machine downtime</li>
+              <li>Ensured compliance with safety standards</li>
+            </ul>
+            <p>Durgapur Area, India</p>
+          </div>
+          <div class="job">
+            <h3>Bhandari Builders Pvt Ltd</h3>
+            <div class="meta">Foreman — Mechanical, Automobile &nbsp;·&nbsp; January 1987 – December 1989 (3 years)</div>
+            <ul class="duties">
+              <li>Supervised maintenance activities for construction and automobile machinery</li>
+              <li>Diagnosed and repaired day-to-day mechanical faults</li>
+              <li>Maintained maintenance records and logbooks</li>
+            </ul>
+            <p>Durgapur Area, India</p>
+          </div>
+          <div class="job">
+            <h3>Khalsa Brothers</h3>
+            <div class="meta">Mechanical Maintenance Incharge &nbsp;·&nbsp; January 1984 – December 1986 (3 years)</div>
+            <ul class="duties">
+              <li>Headed the mechanical maintenance department</li>
+              <li>Regular inspection and upkeep of machinery</li>
+              <li>Coordinated daily tasks of the maintenance team</li>
+            </ul>
+            <p>Dhanbad Area, India</p>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="education">
+            <h2>Education</h2>
+            <div class="job" style="border-right:none; padding-right:0;">
+              <h3>Ramavtar Sahay High School</h3>
+              <div class="meta">1972 – 1985</div>
+            </div>
+          </section>
+          <section class="honors">
+            <h2>Honors</h2>
+            <div class="honors-box">Swachh Mining Operations Contribution</div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== JAPANESE ===================== -->
+  <div class="lang-block" data-lang="ja">
+    <div class="lang-grid">
+      <aside class="sidebar">
+        <div class="avatar">AG</div>
+        <h1>アルヴィンド・グプタ</h1>
+        <p class="role">シニアフォアマン(機械・自動車)<br>35年以上の経験 — 重機、鉱山、自動車</p>
+
+        <h4>連絡先</h4>
+        <ul class="contact-list">
+          <li><span class="label">電話</span><a href="tel:+918757379751">8757379751</a></li>
+          <li><span class="label">メール</span><a href="mailto:arvindgupta.adhunik@gmail.com">arvindgupta.adhunik@gmail.com</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/arvind-gupta-91ba64178" target="_blank" rel="noopener">linkedin.com/in/arvind-gupta</a></li>
+          <li><span class="label">所在地</span>インド、カルナータカ州、ベンガルール</li>
+        </ul>
+
+        <h4>主なスキル</h4>
+        <ul class="skill-list">
+          <li>重機メンテナンス</li>
+          <li>生産運営</li>
+          <li>ディーゼルエンジン</li>
+        </ul>
+
+        <h4>言語</h4>
+        <ul class="skill-list">
+          <li>ヒンディー語(母語)</li>
+          <li>英語(実務レベル)</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="about">
+          <h2>概要</h2>
+          <p>自動車の運用、メンテナンス、鉱山業務において35年以上の経験を持つ。機械および重機(アースムービング機械)のメンテナンスを専門とし、ビハール州、ジャールカンド州、西ベンガル州の主要な製鉄所および鉱山施設に勤務。</p>
+          <p>2019年1月より自主退職。家族、子供、孫と過ごす時間を大切にし、株式市場への投資も行う。適切な機会があれば、引き続き働く意欲がある。</p>
+        </section>
+
+        <section class="experience">
+          <h2>職歴</h2>
+          <div class="job">
+            <h3>Adhunik Group Of Industries – India</h3>
+            <div class="meta">シニアフォアマン(機械・自動車) &nbsp;·&nbsp; 1998年1月 – 2018年12月(21年)</div>
+            <ul class="duties">
+              <li>重機および自動車機械のメンテナンスチームを統率</li>
+              <li>生産目標達成のため機械の稼働率を最大限に確保</li>
+              <li>予防保全および故障対応のメンテナンス計画の立案と実施</li>
+              <li>スペアパーツの管理とベンダーとの調整</li>
+              <li>若手メカニック・技術者の監督と指導</li>
+            </ul>
+            <p>ジャムシェドプル地域、インド</p>
+          </div>
+          <div class="job">
+            <h3>Maheshwari Steel</h3>
+            <div class="meta">フォアマン — 機械、重機(アースムービング自動車) &nbsp;·&nbsp; 1990年1月 – 1997年12月(8年)</div>
+            <ul class="duties">
+              <li>重機(ダンプカー、掘削機、ブルドーザー)の機械メンテナンスを担当</li>
+              <li>ディーゼルエンジンの修理およびトラブルシューティング</li>
+              <li>機械のダウンタイム削減のためのメンテナンススケジュール作成</li>
+              <li>安全基準の遵守を徹底</li>
+            </ul>
+            <p>ドゥルガプール地域、インド</p>
+          </div>
+          <div class="job">
+            <h3>Bhandari Builders Pvt Ltd</h3>
+            <div class="meta">フォアマン — 機械、自動車 &nbsp;·&nbsp; 1987年1月 – 1989年12月(3年)</div>
+            <ul class="duties">
+              <li>建設機械および自動車機械のメンテナンス作業を監督</li>
+              <li>日常的な機械的故障の診断と修理</li>
+              <li>メンテナンス記録および作業日誌の管理</li>
+            </ul>
+            <p>ドゥルガプール地域、インド</p>
+          </div>
+          <div class="job">
+            <h3>Khalsa Brothers</h3>
+            <div class="meta">機械メンテナンス責任者 &nbsp;·&nbsp; 1984年1月 – 1986年12月(3年)</div>
+            <ul class="duties">
+              <li>機械メンテナンス部門の責任者を務める</li>
+              <li>機械の定期点検および維持管理</li>
+              <li>メンテナンスチームの日常業務の調整</li>
+            </ul>
+            <p>ダンバード地域、インド</p>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="education">
+            <h2>学歴</h2>
+            <div class="job" style="border-right:none; padding-right:0;">
+              <h3>Ramavtar Sahay High School</h3>
+              <div class="meta">1972年 – 1985年</div>
+            </div>
+          </section>
+          <section class="honors">
+            <h2>表彰</h2>
+            <div class="honors-box">清潔な鉱山運営への貢献(Swachh Mining Operations Contribution)</div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</div>
+
+<footer>&copy; Arvind Gupta — Portfolio</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-block').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    document.documentElement.setAttribute('lang', lang);
+    localStorage.setItem('portfolioLang', lang);
+  }
+  setLang(localStorage.getItem('portfolioLang') || 'hi');
+</script>
+
+</body>
+</html>
